@@ -1,0 +1,1033 @@
+{
+  "summary": {
+    "database": "Qdrant",
+    "total_queries": 30,
+    "recall_at_1": 0.8333,
+    "recall_at_5": 1.0,
+    "mrr": 0.9111,
+    "average_latency_ms": 9.157,
+    "p95_latency_ms": 20.048
+  },
+  "results": [
+    {
+      "query_id": "Q001",
+      "query": "Can I become a member of your credit union?",
+      "expected_intent_id": "CU001",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.80918765
+        },
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.7924421
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.7881794
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.7775011
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.7449782
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 35.103
+    },
+    {
+      "query_id": "Q002",
+      "query": "Do I qualify to join your financial cooperative?",
+      "expected_intent_id": "CU001",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.7675979
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.7638272
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.75975645
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.74677885
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.7288154
+        }
+      ],
+      "correct_rank": 2,
+      "latency_ms": 18.384
+    },
+    {
+      "query_id": "Q003",
+      "query": "Who is allowed to open a membership with you?",
+      "expected_intent_id": "CU001",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.70690036
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.6979664
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.6956834
+        },
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.6900531
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.67925483
+        }
+      ],
+      "correct_rank": 2,
+      "latency_ms": 16.879
+    },
+    {
+      "query_id": "Q004",
+      "query": "I live in Dallas. Can I join?",
+      "expected_intent_id": "CU002",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.74124515
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.58416563
+        },
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.580007
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.5798441
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.5771587
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 11.021
+    },
+    {
+      "query_id": "Q005",
+      "query": "Which states do you accept members from?",
+      "expected_intent_id": "CU002",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.7506181
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.680653
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.6749603
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.6740141
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6691181
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 10.0
+    },
+    {
+      "query_id": "Q006",
+      "query": "Does my home address fall within your service area?",
+      "expected_intent_id": "CU002",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.67707443
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.5675048
+        },
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.55801916
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.55786955
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.5536612
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 14.467
+    },
+    {
+      "query_id": "Q007",
+      "query": "Can I qualify through my workplace?",
+      "expected_intent_id": "CU003",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.7742698
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.70129657
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.6952815
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.69347537
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.69255245
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 6.919
+    },
+    {
+      "query_id": "Q008",
+      "query": "Is ABC Corporation an eligible employer?",
+      "expected_intent_id": "CU003",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.7492733
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.6706771
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6415647
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.62798375
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.60206604
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 5.814
+    },
+    {
+      "query_id": "Q009",
+      "query": "Does working for a partner company make me eligible?",
+      "expected_intent_id": "CU003",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.7392323
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.6897876
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.68690926
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.67956597
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.66770184
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 5.969
+    },
+    {
+      "query_id": "Q010",
+      "query": "My father already has an account. Can I join too?",
+      "expected_intent_id": "CU004",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.6783078
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6443017
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.6147854
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.6106644
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.60346144
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 20.048
+    },
+    {
+      "query_id": "Q011",
+      "query": "Can my wife become a member because of my membership?",
+      "expected_intent_id": "CU004",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6868101
+        },
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.6853903
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.67257285
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.656084
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.65587217
+        }
+      ],
+      "correct_rank": 2,
+      "latency_ms": 4.605
+    },
+    {
+      "query_id": "Q012",
+      "query": "Are relatives of existing members eligible?",
+      "expected_intent_id": "CU004",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.80061024
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.7406929
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.72011995
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.71996516
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.7165595
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 5.104
+    },
+    {
+      "query_id": "Q013",
+      "query": "What paperwork should I submit to become a member?",
+      "expected_intent_id": "CU005",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.79406935
+        },
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.7448592
+        },
+        {
+          "intent_id": "CU006",
+          "intent_name": "CheckMembershipFees",
+          "score": 0.69675684
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.69431794
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.68551874
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.989
+    },
+    {
+      "query_id": "Q014",
+      "query": "Do I need identification and proof of residence?",
+      "expected_intent_id": "CU005",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.68842864
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.6696636
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.6002995
+        },
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.59585935
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.59061164
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.951
+    },
+    {
+      "query_id": "Q015",
+      "query": "What conditions must I satisfy before joining?",
+      "expected_intent_id": "CU005",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.7642326
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.6917675
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.680754
+        },
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.6770344
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6640018
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.654
+    },
+    {
+      "query_id": "Q016",
+      "query": "Do you charge anything when opening membership?",
+      "expected_intent_id": "CU006",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU006",
+          "intent_name": "CheckMembershipFees",
+          "score": 0.6910542
+        },
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.686388
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.62455344
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.61983424
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.60618407
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 5.269
+    },
+    {
+      "query_id": "Q017",
+      "query": "How much money should I deposit initially?",
+      "expected_intent_id": "CU006",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU006",
+          "intent_name": "CheckMembershipFees",
+          "score": 0.6918119
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.5731105
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.5626441
+        },
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.558252
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.5514853
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.981
+    },
+    {
+      "query_id": "Q018",
+      "query": "Is there a minimum share balance?",
+      "expected_intent_id": "CU006",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU006",
+          "intent_name": "CheckMembershipFees",
+          "score": 0.72208464
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.62655634
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.60841894
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.59970367
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.587296
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 5.211
+    },
+    {
+      "query_id": "Q019",
+      "query": "Can you provide a list of companies affiliated with you?",
+      "expected_intent_id": "CU007",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.75104
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.66698456
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6287951
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.61880815
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.5971742
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 5.532
+    },
+    {
+      "query_id": "Q020",
+      "query": "Which organizations have membership partnerships?",
+      "expected_intent_id": "CU007",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.6875463
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.61359787
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6090597
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.6017657
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.5804359
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.876
+    },
+    {
+      "query_id": "Q021",
+      "query": "Show me the eligible employer directory.",
+      "expected_intent_id": "CU007",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.76772463
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.7441259
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.68632287
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.68509185
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.67859364
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.973
+    },
+    {
+      "query_id": "Q022",
+      "query": "Can someone studying at a university become a member?",
+      "expected_intent_id": "CU008",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.7364791
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.6930411
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.68069243
+        },
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.6777707
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.65978384
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.689
+    },
+    {
+      "query_id": "Q023",
+      "query": "Do college students qualify for membership?",
+      "expected_intent_id": "CU008",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.80052304
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.74306446
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.7341292
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.7164785
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.7137574
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 19.567
+    },
+    {
+      "query_id": "Q024",
+      "query": "Is my educational institution eligible?",
+      "expected_intent_id": "CU008",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.75298023
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.69776064
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.6850393
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.67561936
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.6683556
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.588
+    },
+    {
+      "query_id": "Q025",
+      "query": "Can I still join after retiring from my job?",
+      "expected_intent_id": "CU009",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.7636217
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.651513
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.5972932
+        },
+        {
+          "intent_id": "CU004",
+          "intent_name": "CheckFamilyEligibility",
+          "score": 0.59552073
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.5929822
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.823
+    },
+    {
+      "query_id": "Q026",
+      "query": "Does my previous employment qualify me?",
+      "expected_intent_id": "CU009",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.72597885
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.72281384
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.6732586
+        },
+        {
+          "intent_id": "CU007",
+          "intent_name": "FindEligibleOrganizations",
+          "score": 0.66708493
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.6566063
+        }
+      ],
+      "correct_rank": 2,
+      "latency_ms": 4.598
+    },
+    {
+      "query_id": "Q027",
+      "query": "Can retired workers retain their membership eligibility?",
+      "expected_intent_id": "CU009",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.8116833
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.68352073
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.6476529
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.6462686
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.64562213
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 5.026
+    },
+    {
+      "query_id": "Q028",
+      "query": "I would like to sign up. How do I start?",
+      "expected_intent_id": "CU010",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.72434795
+        },
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.6714833
+        },
+        {
+          "intent_id": "CU006",
+          "intent_name": "CheckMembershipFees",
+          "score": 0.64063805
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.6392811
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.62112164
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 21.298
+    },
+    {
+      "query_id": "Q029",
+      "query": "Where can I complete the membership application?",
+      "expected_intent_id": "CU010",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU005",
+          "intent_name": "CheckMembershipRequirements",
+          "score": 0.74476206
+        },
+        {
+          "intent_id": "CU002",
+          "intent_name": "CheckGeographicEligibility",
+          "score": 0.7322158
+        },
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.72843623
+        },
+        {
+          "intent_id": "CU003",
+          "intent_name": "CheckEmployerEligibility",
+          "score": 0.6935889
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.6886985
+        }
+      ],
+      "correct_rank": 3,
+      "latency_ms": 5.411
+    },
+    {
+      "query_id": "Q030",
+      "query": "Help me open a new credit union membership.",
+      "expected_intent_id": "CU010",
+      "retrieved_intents": [
+        {
+          "intent_id": "CU010",
+          "intent_name": "StartMembershipApplication",
+          "score": 0.7855551
+        },
+        {
+          "intent_id": "CU006",
+          "intent_name": "CheckMembershipFees",
+          "score": 0.74697614
+        },
+        {
+          "intent_id": "CU009",
+          "intent_name": "CheckMembershipForRetirees",
+          "score": 0.7262774
+        },
+        {
+          "intent_id": "CU001",
+          "intent_name": "CheckMembershipEligibility",
+          "score": 0.7261195
+        },
+        {
+          "intent_id": "CU008",
+          "intent_name": "CheckStudentEligibility",
+          "score": 0.7013092
+        }
+      ],
+      "correct_rank": 1,
+      "latency_ms": 4.974
+    }
+  ]
+}

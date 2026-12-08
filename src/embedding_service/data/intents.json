@@ -1,0 +1,503 @@
+
+{
+  "domain": "CREDIT_UNION_ELIGIBILITY",
+  "intents": [
+    {
+      "intent_id": "Q.ELIGIBILITY.CURRENT",
+      "intent_name": "CheckMembershipEligibility",
+      "description": "Determine whether an individual is eligible to become a member of a credit union based on its membership requirements.",
+      "sample_utterances": [
+        "Am I eligible to join this credit union?",
+        "Can I become a member of your credit union?",
+        "Do I qualify for credit union membership?",
+        "What are the requirements to become a member?",
+        "Can anyone join this credit union?"
+      ],
+      "metadata": {
+        "category": "Membership",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.GEOGRAPHIC.Eligibility",
+      "intent_name": "CheckGeographicEligibility",
+      "description": "Determine membership eligibility based on the applicant's residential location, city, county, state or geographic area.",
+      "sample_utterances": [
+        "Can I join if I live in Texas?",
+        "Is my residential address within your membership area?",
+        "Which states are eligible for membership?",
+        "I live in Dallas. Can I become a member?",
+        "Do you accept members from outside your local area?"
+      ],
+      "metadata": {
+        "category": "GeographicEligibility",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.EMPLOYER.Eligibility",
+      "intent_name": "CheckEmployerEligibility",
+      "description": "Determine whether an applicant qualifies for membership through their employer or workplace affiliation.",
+      "sample_utterances": [
+        "Can I join through my employer?",
+        "Does my company qualify for credit union membership?",
+        "Is my employer part of your eligible organizations?",
+        "Can employees of ABC Corporation join?",
+        "Which employers are eligible for membership?"
+      ],
+      "metadata": {
+        "category": "EmploymentEligibility",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.FAMILY.Eligibility",
+      "intent_name": "CheckFamilyEligibility",
+      "description": "Determine whether an individual can join through an existing member's family or household relationship.",
+      "sample_utterances": [
+        "Can I join because my father is a member?",
+        "Are family members eligible to join?",
+        "Can my spouse become a member?",
+        "Does having a sibling who is a member qualify me?",
+        "Can I join through a family member?"
+      ],
+      "metadata": {
+        "category": "FamilyEligibility",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.MEMBERSHIP.REQUIREMENTS",
+      "intent_name": "CheckMembershipRequirements",
+      "description": "Retrieve the general requirements, conditions and qualifications an applicant must satisfy to become a member.",
+      "sample_utterances": [
+        "What documents are required to join?",
+        "What do I need to become a member?",
+        "Are there any membership requirements?",
+        "Do I need proof of address to join?",
+        "What information is needed for membership?"
+      ],
+      "metadata": {
+        "category": "MembershipRequirements",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.MEMBERSHIP.FEES",
+      "intent_name": "CheckMembershipFees",
+      "description": "Retrieve membership fees, minimum deposit requirements, share account requirements and joining costs.",
+      "sample_utterances": [
+        "Is there a fee to join the credit union?",
+        "How much does membership cost?",
+        "Do I need to make an initial deposit?",
+        "Is there a minimum balance requirement to become a member?",
+        "What is the minimum share deposit?"
+      ],
+      "metadata": {
+        "category": "MembershipFees",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.ELIGIBLE.ORGANIZATION",
+      "intent_name": "FindEligibleOrganizations",
+      "description": "Retrieve employers, associations, organizations or community groups whose affiliation qualifies individuals for membership.",
+      "sample_utterances": [
+        "Which companies are affiliated with your credit union?",
+        "Show me the list of eligible employers.",
+        "What organizations qualify for membership?",
+        "Is my association affiliated with the credit union?",
+        "Which community groups can become members?"
+      ],
+      "metadata": {
+        "category": "OrganizationEligibility",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.STUDENT.ELIGIBILITY",
+      "intent_name": "CheckStudentEligibility",
+      "description": "Determine whether students or individuals affiliated with eligible educational institutions can become credit union members.",
+      "sample_utterances": [
+        "Can college students join?",
+        "Am I eligible as a university student?",
+        "Does my school qualify me for membership?",
+        "Can students become credit union members?",
+        "Do you offer membership to students?"
+      ],
+      "metadata": {
+        "category": "StudentEligibility",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.MEMBERSHIP.APPLICATION",
+      "intent_name": "StartMembershipApplication",
+      "description": "Provide information or initiate the process for applying to become a credit union member.",
+      "sample_utterances": [
+        "How can I apply for membership?",
+        "I want to become a member. What should I do?",
+        "Where can I submit my membership application?",
+        "Can I open a membership account online?",
+        "Help me start the joining process."
+      ],
+      "metadata": {
+        "category": "MembershipApplication",
+        "status": "ACTIVE"
+      }
+    },
+    {
+        "intent_id": "Q.LOAN.AUTO.RATE.LOWEST",
+        "intent_name": "FindLowestAutoLoanInterestRate",
+        "description": "Identify and compare credit unions offering the lowest available auto loan interest rates based on their published loan rates.",
+        "sample_utterances": [
+          "Which credit union offers the lowest auto loan interest rate?",
+          "Where can I get the cheapest auto loan rate?",
+          "Which credit union has the best auto financing rates?",
+          "Compare auto loan interest rates across credit unions.",
+          "Find the credit union with the lowest car loan APR."
+        ],
+        "metadata": {
+          "category": "LoanRates",
+          "status": "ACTIVE"
+        }
+      },
+      {
+        "intent_id": "Q.LOAN.MORTGAGE.RATE.CURRENT",
+        "intent_name": "GetCurrentMortgageRates",
+        "description": "Retrieve current mortgage interest rates offered by credit unions, including available mortgage products and their published rates.",
+        "sample_utterances": [
+          "What are the current mortgage rates?",
+          "Show me the latest mortgage interest rates.",
+          "What mortgage rates are credit unions offering?",
+          "What is the current home loan interest rate?",
+          "Find available mortgage rates from credit unions."
+        ],
+        "metadata": {
+          "category": "LoanRates",
+          "status": "ACTIVE"
+        }
+      },
+      {
+        "intent_id": "Q.INSTITUTION.ASSETS.HIGHEST",
+        "intent_name": "FindCreditUnionWithHighestTotalAssets",
+        "description": "Identify the credit union with the highest total assets by comparing reported asset values across available credit union records.",
+        "sample_utterances": [
+          "Which credit union has the highest total assets?",
+          "Find the largest credit union by assets.",
+          "Which credit union has the most assets?",
+          "Compare credit unions based on their total assets.",
+          "What is the wealthiest credit union in terms of total assets?"
+        ],
+        "metadata": {
+          "category": "InstitutionInformation",
+          "status": "ACTIVE"
+        }
+      },
+      {
+        "intent_id": "Q.PRODUCT.SAVINGS.AVAILABLE",
+        "intent_name": "GetAvailableSavingsAccounts",
+        "description": "Retrieve the savings account products offered by credit unions, including available savings account categories and associated product information.",
+        "sample_utterances": [
+          "What savings accounts are available?",
+          "Which savings account products do credit unions offer?",
+          "Show me available savings account options.",
+          "What types of savings accounts can I open?",
+          "List the savings products offered by credit unions."
+        ],
+        "metadata": {
+          "category": "ProductDiscovery",
+          "status": "ACTIVE"
+        }
+      },
+      {
+      "intent_id": "Q.CARD.CREDIT.LIMIT",
+      "intent_name": "GetCreditCardLimit",
+      "description": "Retrieve the approved credit limit and available credit for an existing credit card account.",
+      "sample_utterances": [
+        "What is my credit card limit?",
+        "How much available credit do I have?",
+        "Check my remaining card balance.",
+        "What is my maximum spending limit?",
+        "Show my available credit."
+      ],
+      "metadata": {
+        "category": "CardInformation",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.CARD.LOST.REPORT",
+      "intent_name": "ReportLostOrStolenCard",
+      "description": "Initiate the reporting process for a lost or stolen debit or credit card and request appropriate card protection actions.",
+      "sample_utterances": [
+        "I lost my debit card.",
+        "My credit card was stolen.",
+        "Please block my missing card.",
+        "I cannot find my bank card.",
+        "How can I report a stolen credit card?"
+      ],
+      "metadata": {
+        "category": "CardSecurity",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.CARD.REPLACEMENT",
+      "intent_name": "RequestCardReplacement",
+      "description": "Provide or initiate the process for requesting a replacement debit or credit card.",
+      "sample_utterances": [
+        "I need a replacement debit card.",
+        "How can I get a new credit card?",
+        "My card is damaged. Can you replace it?",
+        "Request a replacement for my expired card.",
+        "How long does it take to receive a new card?"
+      ],
+      "metadata": {
+        "category": "CardServices",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.DIGITAL.BANKING.ENROLLMENT",
+      "intent_name": "GetDigitalBankingEnrollmentInformation",
+      "description": "Provide information about registering and enrolling in online or mobile banking services.",
+      "sample_utterances": [
+        "How do I register for online banking?",
+        "Help me activate mobile banking.",
+        "How can I create an online banking account?",
+        "How do I enroll in internet banking?",
+        "Can I access my account through a mobile app?"
+      ],
+      "metadata": {
+        "category": "DigitalBanking",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.DIGITAL.BANKING.PASSWORD.RESET",
+      "intent_name": "ResetOnlineBankingPassword",
+      "description": "Assist an existing member with recovering or resetting their online banking credentials.",
+      "sample_utterances": [
+        "I forgot my online banking password.",
+        "How can I reset my login password?",
+        "I cannot sign in to my account.",
+        "Help me recover my banking credentials.",
+        "I am locked out of mobile banking."
+      ],
+      "metadata": {
+        "category": "DigitalBanking",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.ACCOUNT.BALANCE",
+      "intent_name": "GetAccountBalance",
+      "description": "Retrieve the current available or ledger balance of an existing member account.",
+      "sample_utterances": [
+        "What is my current account balance?",
+        "How much money do I have in my savings account?",
+        "Check my checking account balance.",
+        "How much is available in my account?",
+        "Show my current account funds."
+      ],
+      "metadata": {
+        "category": "AccountInformation",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.ACCOUNT.TRANSACTION.HISTORY",
+      "intent_name": "GetAccountTransactionHistory",
+      "description": "Retrieve historical account transactions, including deposits, withdrawals, transfers and purchases.",
+      "sample_utterances": [
+        "Show my recent transactions.",
+        "What transactions happened in my account last month?",
+        "Show my last five account activities.",
+        "Can I see my recent deposits and withdrawals?",
+        "What payments were made from my account?"
+      ],
+      "metadata": {
+        "category": "AccountTransactions",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.ACCOUNT.STATEMENT",
+      "intent_name": "GetAccountStatement",
+      "description": "Retrieve or generate an account statement for a specified account and statement period.",
+      "sample_utterances": [
+        "I need my latest bank statement.",
+        "Download my account statement.",
+        "Show my savings account statement for October.",
+        "Can I get last year's account statement?",
+        "Generate a statement for my checking account."
+      ],
+      "metadata": {
+        "category": "AccountDocuments",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.PRODUCT.CHECKING.AVAILABLE",
+      "intent_name": "GetAvailableCheckingAccounts",
+      "description": "Retrieve available checking account products and their associated features, fees and eligibility requirements.",
+      "sample_utterances": [
+        "What checking accounts do you offer?",
+        "Show me your checking account options.",
+        "Which checking account has no monthly fees?",
+        "What types of checking accounts can I open?",
+        "Compare your checking account products."
+      ],
+      "metadata": {
+        "category": "ProductDiscovery",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.PRODUCT.SAVINGS.RATE",
+      "intent_name": "GetSavingsAccountInterestRates",
+      "description": "Retrieve savings account interest rates, APY values, minimum deposit requirements and associated account terms.",
+      "sample_utterances": [
+        "What interest rate do you offer on savings accounts?",
+        "Which savings account has the highest APY?",
+        "Show me current savings rates.",
+        "How much interest can I earn on my savings?",
+        "Compare savings account yields."
+      ],
+      "metadata": {
+        "category": "DepositRates",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.BRANCH.LOCATION",
+      "intent_name": "FindNearestBranch",
+      "description": "Identify nearby credit union branches based on the member's location or specified geographic area.",
+      "sample_utterances": [
+        "Where is your nearest branch?",
+        "Find a credit union branch near me.",
+        "Are there any branches in Dallas?",
+        "Show me your branch locations.",
+        "Where can I visit a local office?"
+      ],
+      "metadata": {
+        "category": "BranchInformation",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.BRANCH.HOURS",
+      "intent_name": "GetBranchOperatingHours",
+      "description": "Retrieve operating hours, holiday schedules and service availability for a specified credit union branch.",
+      "sample_utterances": [
+        "What time does your branch open?",
+        "Are you open on Saturdays?",
+        "What are your business hours today?",
+        "When does the Dallas branch close?",
+        "Are branches open during public holidays?"
+      ],
+      "metadata": {
+        "category": "BranchInformation",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.SUPPORT.CONTACT",
+      "intent_name": "GetCustomerSupportContactInformation",
+      "description": "Retrieve customer support contact details, including phone numbers, email addresses and available support channels.",
+      "sample_utterances": [
+        "How can I contact customer support?",
+        "What is your customer service phone number?",
+        "Give me your support email address.",
+        "How do I speak to a representative?",
+        "Is there a helpline for members?"
+      ],
+      "metadata": {
+        "category": "CustomerSupport",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.SUPPORT.COMPLAINT",
+      "intent_name": "SubmitCustomerComplaint",
+      "description": "Provide information or initiate the process for submitting a complaint about credit union products, services or customer experiences.",
+      "sample_utterances": [
+        "I want to file a complaint.",
+        "How do I report poor customer service?",
+        "I have an issue with my account.",
+        "Where can I submit a formal complaint?",
+        "I am unhappy with the service I received."
+      ],
+      "metadata": {
+        "category": "CustomerSupport",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.CREDIT.SCORE",
+      "intent_name": "GetCreditScoreInformation",
+      "description": "Retrieve an individual's available credit score information or explain how credit scores are determined.",
+      "sample_utterances": [
+        "What is my credit score?",
+        "How can I check my credit rating?",
+        "Show me my latest credit score.",
+        "How is a credit score calculated?",
+        "Can I check my credit history?"
+      ],
+      "metadata": {
+        "category": "CreditInformation",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.CREDIT.SCORE.IMPROVEMENT",
+      "intent_name": "GetCreditScoreImprovementGuidance",
+      "description": "Provide educational guidance on improving credit scores through responsible credit usage and financial practices.",
+      "sample_utterances": [
+        "How can I improve my credit score?",
+        "What should I do to increase my credit rating?",
+        "How do I build better credit?",
+        "What habits help improve creditworthiness?",
+        "How can I raise my score before applying for a loan?"
+      ],
+      "metadata": {
+        "category": "CreditEducation",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.FINANCIAL.CALCULATE.INTEREST",
+      "intent_name": "CalculateDepositInterest",
+      "description": "Calculate estimated interest earned on a deposit using principal, interest rate and investment duration.",
+      "sample_utterances": [
+        "How much interest will I earn on 10000 dollars?",
+        "Calculate interest on my savings deposit.",
+        "What will my deposit be worth after one year?",
+        "Estimate my annual interest earnings.",
+        "How much can I earn at a 4 percent interest rate?"
+      ],
+      "metadata": {
+        "category": "FinancialCalculation",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.FINANCIAL.EXCHANGE.RATE",
+      "intent_name": "GetCurrencyExchangeRate",
+      "description": "Retrieve the exchange rate between two currencies for a specified date or the latest available rate.",
+      "sample_utterances": [
+        "What is the USD to EUR exchange rate?",
+        "How much is one US dollar in Indian rupees?",
+        "Convert 500 dollars into euros.",
+        "Show me today's currency conversion rate.",
+        "What is the current exchange rate for GBP to USD?"
+      ],
+      "metadata": {
+        "category": "CurrencyInformation",
+        "status": "ACTIVE"
+      }
+    }
+        
+  ]
+}

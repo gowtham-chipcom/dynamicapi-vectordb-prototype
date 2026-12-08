@@ -1,0 +1,155 @@
+
+{
+  "test_queries": [
+    {
+      "query_id": "Q001",
+      "query": "Can I become a member of your credit union?",
+      "expected_intent_id": "CU001"
+    },
+    {
+      "query_id": "Q002",
+      "query": "Do I qualify to join your financial cooperative?",
+      "expected_intent_id": "CU001"
+    },
+    {
+      "query_id": "Q003",
+      "query": "Who is allowed to open a membership with you?",
+      "expected_intent_id": "CU001"
+    },
+    {
+      "query_id": "Q004",
+      "query": "I live in Dallas. Can I join?",
+      "expected_intent_id": "CU002"
+    },
+    {
+      "query_id": "Q005",
+      "query": "Which states do you accept members from?",
+      "expected_intent_id": "CU002"
+    },
+    {
+      "query_id": "Q006",
+      "query": "Does my home address fall within your service area?",
+      "expected_intent_id": "CU002"
+    },
+    {
+      "query_id": "Q007",
+      "query": "Can I qualify through my workplace?",
+      "expected_intent_id": "CU003"
+    },
+    {
+      "query_id": "Q008",
+      "query": "Is ABC Corporation an eligible employer?",
+      "expected_intent_id": "CU003"
+    },
+    {
+      "query_id": "Q009",
+      "query": "Does working for a partner company make me eligible?",
+      "expected_intent_id": "CU003"
+    },
+    {
+      "query_id": "Q010",
+      "query": "My father already has an account. Can I join too?",
+      "expected_intent_id": "CU004"
+    },
+    {
+      "query_id": "Q011",
+      "query": "Can my wife become a member because of my membership?",
+      "expected_intent_id": "CU004"
+    },
+    {
+      "query_id": "Q012",
+      "query": "Are relatives of existing members eligible?",
+      "expected_intent_id": "CU004"
+    },
+    {
+      "query_id": "Q013",
+      "query": "What paperwork should I submit to become a member?",
+      "expected_intent_id": "CU005"
+    },
+    {
+      "query_id": "Q014",
+      "query": "Do I need identification and proof of residence?",
+      "expected_intent_id": "CU005"
+    },
+    {
+      "query_id": "Q015",
+      "query": "What conditions must I satisfy before joining?",
+      "expected_intent_id": "CU005"
+    },
+    {
+      "query_id": "Q016",
+      "query": "Do you charge anything when opening membership?",
+      "expected_intent_id": "CU006"
+    },
+    {
+      "query_id": "Q017",
+      "query": "How much money should I deposit initially?",
+      "expected_intent_id": "CU006"
+    },
+    {
+      "query_id": "Q018",
+      "query": "Is there a minimum share balance?",
+      "expected_intent_id": "CU006"
+    },
+    {
+      "query_id": "Q019",
+      "query": "Can you provide a list of companies affiliated with you?",
+      "expected_intent_id": "CU007"
+    },
+    {
+      "query_id": "Q020",
+      "query": "Which organizations have membership partnerships?",
+      "expected_intent_id": "CU007"
+    },
+    {
+      "query_id": "Q021",
+      "query": "Show me the eligible employer directory.",
+      "expected_intent_id": "CU007"
+    },
+    {
+      "query_id": "Q022",
+      "query": "Can someone studying at a university become a member?",
+      "expected_intent_id": "CU008"
+    },
+    {
+      "query_id": "Q023",
+      "query": "Do college students qualify for membership?",
+      "expected_intent_id": "CU008"
+    },
+    {
+      "query_id": "Q024",
+      "query": "Is my educational institution eligible?",
+      "expected_intent_id": "CU008"
+    },
+    {
+      "query_id": "Q025",
+      "query": "Can I still join after retiring from my job?",
+      "expected_intent_id": "CU009"
+    },
+    {
+      "query_id": "Q026",
+      "query": "Does my previous employment qualify me?",
+      "expected_intent_id": "CU009"
+    },
+    {
+      "query_id": "Q027",
+      "query": "Can retired workers retain their membership eligibility?",
+      "expected_intent_id": "CU009"
+    },
+    {
+      "query_id": "Q028",
+      "query": "I would like to sign up. How do I start?",
+      "expected_intent_id": "CU010"
+    },
+    {
+      "query_id": "Q029",
+      "query": "Where can I complete the membership application?",
+      "expected_intent_id": "CU010"
+    },
+    {
+      "query_id": "Q030",
+      "query": "Help me open a new credit union membership.",
+      "expected_intent_id": "CU010"
+    }
+  ]
+}
