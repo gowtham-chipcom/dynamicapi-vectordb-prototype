@@ -497,7 +497,166 @@
         "category": "CurrencyInformation",
         "status": "ACTIVE"
       }
-    }
-        
+    },
+    {
+      "intent_id": "Q.RATES.CREDIT",
+      "intent_name": "GetCreditRate",
+      "description": "Retrieve the annual percentage rate (APR) charged on a credit product such as a credit card or loan.",
+      "sample_utterances": [
+        "What's the APR on the rewards credit card?",
+        "How much interest does your credit card charge?",
+        "What's the interest rate on the business loan?",
+        "What APR are you offering right now?",
+        "How much will I pay in interest on this card?"
+      ],
+      "metadata": {
+        "category": "Rates",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.RATES.DEPOSIT",
+      "intent_name": "GetDepositRate",
+      "description": "Retrieve the annual percentage yield (APY) earned on a deposit product such as a certificate or money market account.",
+      "sample_utterances": [
+        "What's the APY on the 12-month certificate?",
+        "How much interest does the certificate pay?",
+        "What deposit rates are you offering right now?",
+        "What's the yield on your money market account?",
+        "How much do I earn on a 12mo certificate?"
+      ],
+      "metadata": {
+        "category": "Rates",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.RATES.BASIS",
+      "intent_name": "GetRateBasis",
+      "description": "Determine whether the interest rate on a product is fixed or variable, and how it may change over time.",
+      "sample_utterances": [
+        "Is the rate on the certificate fixed or variable?",
+        "Does the interest rate on my card change over time?",
+        "Are your loan rates fixed?",
+        "Will the APY on this product go up or down?",
+        "Is the rate locked in or can it change?"
+      ],
+      "metadata": {
+        "category": "Rates",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.FEES.PRODUCT",
+      "intent_name": "GetProductFees",
+      "description": "Retrieve the fees associated with a product, including annual, monthly, and late fees.",
+      "sample_utterances": [
+        "What's the annual fee on the rewards credit card?",
+        "How much is the monthly service fee?",
+        "What's the late payment fee?",
+        "Are there any fees on this certificate?",
+        "How much does it cost to keep this card?"
+      ],
+      "metadata": {
+        "category": "Fees",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.PRODUCT.LIST",
+      "intent_name": "ListAvailableProducts",
+      "description": "Discover what products a credit union offers, or whether a specific product type is available.",
+      "sample_utterances": [
+        "What products does your credit union offer?",
+        "Do you offer a 12-month certificate?",
+        "What kinds of credit cards do you have?",
+        "Can I open a money market account here?",
+        "What loan products are available?"
+      ],
+      "metadata": {
+        "category": "Products",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.ELIGIBILITY.PRODUCT",
+      "intent_name": "CheckProductEligibility",
+      "description": "Determine whether a member or individual qualifies for a specific product, such as a credit card, loan, or certificate, based on that product's eligibility requirements.",
+      "sample_utterances": [
+        "Am I eligible for the senior rewards card?",
+        "Do I qualify for this credit card?",
+        "What do I need to get approved for the business loan?",
+        "Who can open this certificate?",
+        "Is this card open to all members?"
+      ],
+      "metadata": {
+        "category": "Membership",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.PROMO.RATE",
+      "intent_name": "GetPromotionalRates",
+      "description": "Find current promotional or introductory rates offered on products, distinct from standard base rates.",
+      "sample_utterances": [
+        "Do you have any promotional rates right now?",
+        "Is there a promo APR on the credit card?",
+        "Any special introductory rates this month?",
+        "What's the promotional rate on this product?",
+        "How long does the introductory rate last?"
+      ],
+      "metadata": {
+        "category": "Promotions",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.PRODUCT.TERM",
+      "intent_name": "GetProductTerm",
+      "description": "Retrieve the term or duration of a product, such as a certificate maturity or whether charges and payments occur monthly or annually.",
+      "sample_utterances": [
+        "How long is the 12-month certificate?",
+        "What's the term on this deposit?",
+        "When does the certificate mature?",
+        "Does this loan pay monthly or annually?",
+        "How long is the term on this product?"
+      ],
+      "metadata": {
+        "category": "Products",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.CU.LOOKUP",
+      "intent_name": "FindCreditUnionByProduct",
+      "description": "Identify which credit union(s) offer a particular product or meet a product criterion.",
+      "sample_utterances": [
+        "Which credit union offers the 12-month certificate?",
+        "Can I find a CU that offers a business loan?",
+        "Which credit unions have a rewards credit card?",
+        "Where can I open a money market account?",
+        "Do any credit unions offer the senior card?"
+      ],
+      "metadata": {
+        "category": "Lookup",
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "intent_id": "Q.PRODUCT.COMPARE",
+      "intent_name": "CompareProducts",
+      "description": "Compare two or more products on rates, fees, terms, or features to help choose between them.",
+      "sample_utterances": [
+        "Compare the two rewards credit cards.",
+        "Which certificate pays more interest?",
+        "What's the difference between the fixed and variable rates?",
+        "Compare the fees on these credit cards.",
+        "Which product has the lower APR?"
+      ],
+      "metadata": {
+        "category": "Products",
+        "status": "ACTIVE"
+      }
+    }   
   ]
 }

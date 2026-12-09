@@ -1,3 +1,4 @@
+
 import argparse
 import sys
 from pathlib import Path
@@ -12,30 +13,44 @@ def run_ingest(
     embedding_service: EmbeddingService,
     store: QdrantStore,
     intents_path: Path = INTENTS_PATH,
+    recreate: bool = False,
 ) -> None:
     """Load, validate, embed, and upsert intents into Qdrant."""
-    store.ensure_collection(create_if_missing=True)
+
+    if recreate:
+        print("\nRecreating Qdrant collection...")
+        store.recreate_collection()
+    else:
+        store.ensure_collection(create_if_missing=True)
 
     builder = IntentDocumentBuilder(
         data_path=intents_path,
         embedding_service=embedding_service,
     )
+
     records, warnings = builder.build_all_with_stats()
+
     inserted_count, updated_count = store.upsert_intents(records)
 
     print("\n========== INTENT INGESTION ==========\n")
+
     for warning in warnings:
         print(f"Warning (skipped): {warning}")
+
     if warnings:
         print()
 
     print(f"Total intents loaded: {len(records)}")
-    print(f"Embeddings generated: {len(records)}")
+    print(f"Dense embeddings generated: {len(records)}")
+    print(f"Sparse BM25 documents indexed: {len(records)}")
     print(f"New points inserted: {inserted_count}")
     print(f"Existing points updated: {updated_count}")
+
     if warnings:
         print(f"Invalid records skipped: {len(warnings)}")
+
     print("\nIngestion completed successfully.")
+
 
 
 def run_search(
@@ -43,14 +58,30 @@ def run_search(
     store: QdrantStore,
     top_k: int = DEFAULT_TOP_K,
 ) -> None:
-    """Run an interactive semantic intent search CLI session."""
+    """Run interactive Dense, Sparse, and Hybrid intent search."""
+
     store.ensure_collection(create_if_missing=False)
 
     print("\n========== INTENT SEARCH ==========")
+    print("Retrieval: Dense BGE | Sparse BM25 | Hybrid RRF")
+    print("Type 'exit' to quit.")
+
+    def display_results(title: str, results: list[dict], score_label: str):
+        print(f"\n========== {title} ==========")
+
+        if not results:
+            print("No matching intents found.")
+            return
+
+        for index, result in enumerate(results, start=1):
+            print(f"{index}. Intent: {result['intent_name']}")
+            print(f"   Intent ID: {result['intent_id']}")
+            print(f"   {score_label}: {result['score']:.6f}\n")
 
     while True:
         try:
             query = input("\nEnter your question: ").strip()
+
         except (EOFError, KeyboardInterrupt):
             print("\nExiting intent search.")
             break
@@ -63,33 +94,68 @@ def run_search(
             print("Please enter a question or type 'exit' to quit.")
             continue
 
+        # Generate dense query embedding once.
         query_vector = embedding_service.generate_query_embedding(query)
-        results = store.search(
-            query_vector=query_vector.tolist(),
+        query_vector_list = query_vector.tolist()
+
+        # 1. Dense semantic retrieval.
+        dense_results = store.search_dense(
+            query_vector=query_vector_list,
             top_k=top_k,
         )
 
-        if not results:
-            print("\nNo matching intents found.")
-            continue
+        # 2. Sparse BM25 retrieval.
+        sparse_results = store.search_sparse(
+            query_text=query,
+            top_k=top_k,
+        )
 
-        print(f"\nTop {len(results)} Matching Intents:\n")
-        for index, result in enumerate(results, start=1):
-            print(f"{index}. Intent: {result['intent_name']}")
-            print(f"   Intent ID: {result['intent_id']}")
-            print(f"   Similarity Score: {result['score']:.4f}\n")
+        # 3. Hybrid retrieval using RRF fusion.
+        hybrid_results = store.hybrid_search(
+            query_text=query,
+            query_vector=query_vector_list,
+            top_k=top_k,
+        )
+
+        # Display all three result sets.
+        print(f"\nQuery: {query}")
+        print(f"Showing top {top_k} results per retrieval method.")
+
+        display_results(
+            "DENSE MATCHING RESULTS",
+            dense_results,
+            "Dense Score",
+        )
+
+        display_results(
+            "SPARSE MATCHING RESULTS (BM25)",
+            sparse_results,
+            "Sparse Score",
+        )
+
+        display_results(
+            "HYBRID RANKED RESULTS (RRF)",
+            hybrid_results,
+            "RRF Score",
+        )
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Unified Qdrant intent ingestion and semantic search CLI.",
+        description="Qdrant hybrid intent ingestion and search CLI."
     )
-    subparsers = parser.add_subparsers(dest="command", required=True)
 
+    subparsers = parser.add_subparsers(
+        dest="command",
+        required=True,
+    )
+
+    # Ingest command
     ingest_parser = subparsers.add_parser(
         "ingest",
-        help="Load intents from JSON, generate embeddings, and upsert into Qdrant.",
+        help="Generate dense and sparse representations and ingest intents.",
     )
+
     ingest_parser.add_argument(
         "--intents-file",
         type=Path,
@@ -97,32 +163,49 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=f"Path to intents JSON file (default: {INTENTS_PATH}).",
     )
 
+    ingest_parser.add_argument(
+        "--recreate",
+        action="store_true",
+        help="Delete and recreate the Qdrant collection before ingestion.",
+    )
+
+    # Search command
     search_parser = subparsers.add_parser(
         "search",
-        help="Start an interactive semantic intent search session.",
+        help="Start an interactive hybrid intent search session.",
     )
+
     search_parser.add_argument(
         "--top-k",
         type=int,
         default=DEFAULT_TOP_K,
-        help=f"Number of top matching intents to display (default: {DEFAULT_TOP_K}).",
+        help=f"Number of matching intents to display (default: {DEFAULT_TOP_K}).",
     )
 
+    # Run command
     run_parser = subparsers.add_parser(
         "run",
-        help="Ingest the latest intents and immediately start interactive search.",
+        help="Ingest intents and immediately start hybrid search.",
     )
+
     run_parser.add_argument(
         "--intents-file",
         type=Path,
         default=INTENTS_PATH,
         help=f"Path to intents JSON file (default: {INTENTS_PATH}).",
     )
+
     run_parser.add_argument(
         "--top-k",
         type=int,
         default=DEFAULT_TOP_K,
-        help=f"Number of top matching intents to display (default: {DEFAULT_TOP_K}).",
+        help=f"Number of matching intents to display (default: {DEFAULT_TOP_K}).",
+    )
+
+    run_parser.add_argument(
+        "--recreate",
+        action="store_true",
+        help="Delete and recreate the Qdrant collection before ingestion.",
     )
 
     return parser.parse_args(argv)
@@ -136,25 +219,55 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     store: QdrantStore | None = None
+
     try:
         embedding_service = EmbeddingService()
         store = QdrantStore()
 
         if args.command == "ingest":
-            run_ingest(embedding_service, store, intents_path=args.intents_file)
+            run_ingest(
+                embedding_service,
+                store,
+                intents_path=args.intents_file,
+                recreate=args.recreate,
+            )
+
         elif args.command == "search":
-            run_search(embedding_service, store, top_k=args.top_k)
+            run_search(
+                embedding_service,
+                store,
+                top_k=args.top_k,
+            )
+
         elif args.command == "run":
-            run_ingest(embedding_service, store, intents_path=args.intents_file)
-            run_search(embedding_service, store, top_k=args.top_k)
+            run_ingest(
+                embedding_service,
+                store,
+                intents_path=args.intents_file,
+                recreate=args.recreate,
+            )
+
+            run_search(
+                embedding_service,
+                store,
+                top_k=args.top_k,
+            )
+
         return 0
 
-    except (FileNotFoundError, ValueError, ConnectionError, RuntimeError) as exc:
+    except (
+        FileNotFoundError,
+        ValueError,
+        ConnectionError,
+        RuntimeError,
+    ) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
+
     except Exception as exc:
         print(f"Unexpected error: {exc}", file=sys.stderr)
         return 1
+
     finally:
         if store is not None:
             store.close()
