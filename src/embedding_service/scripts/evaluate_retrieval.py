@@ -61,6 +61,14 @@ def calculate_metrics(
     queries: list[dict],
     results_by_query: list[list[dict]],
 ) -> dict:
+    if not queries:
+        raise ValueError("Cannot calculate retrieval metrics for an empty query set.")
+    if len(queries) != len(results_by_query):
+        raise ValueError(
+            "Query/result count mismatch: "
+            f"{len(queries)} queries but {len(results_by_query)} result sets."
+        )
+
     total = len(queries)
     hits = {k: 0 for k in (1, 3, 5)}
     reciprocal_ranks = []
@@ -100,6 +108,8 @@ def calculate_metrics(
 
 def percentile_95(values: list[float]) -> float:
     # NumPy's linear percentile interpolation; values are milliseconds.
+    if not values:
+        raise ValueError("Cannot calculate P95 for an empty latency sample.")
     return float(np.percentile(values, 95))
 
 

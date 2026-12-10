@@ -136,6 +136,11 @@ class IntentDocumentBuilder:
 
         documents = [self.build_document(intent) for intent in intents]
         embeddings = self.embedding_service.generate_document_embeddings(documents)
+        if len(embeddings) != len(documents):
+            raise ValueError(
+                "Embedding count mismatch: "
+                f"expected {len(documents)}, received {len(embeddings)}."
+            )
 
         results = []
         for intent, document, embedding in zip(intents, documents, embeddings):

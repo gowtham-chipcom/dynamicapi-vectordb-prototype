@@ -204,10 +204,10 @@ class QdrantStore:
                         ),
                     },
                     payload={
+                        **intent["metadata"],
                         "intent_id": intent["intent_id"],
                         "intent_name": intent["intent_name"],
                         "document": document,
-                        **intent["metadata"],
                     },
                 )
             )
@@ -237,6 +237,11 @@ class QdrantStore:
         return inserted_count, updated_count
 
     @staticmethod
+    def _validate_top_k(top_k: int) -> None:
+        if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0:
+            raise ValueError("top_k must be a positive integer.")
+
+    @staticmethod
     def _format_results(points: list) -> list[dict]:
         return [
             {
@@ -258,6 +263,7 @@ class QdrantStore:
     ) -> list[dict]:
         """Dense semantic retrieval."""
 
+        self._validate_top_k(top_k)
         if len(query_vector) != self.vector_size:
             raise ValueError(
                 f"Query embedding dimension mismatch: "
@@ -286,6 +292,7 @@ class QdrantStore:
     ) -> list[dict]:
         """BM25 keyword retrieval."""
 
+        self._validate_top_k(top_k)
         if not query_text or not query_text.strip():
             raise ValueError("Search query cannot be empty.")
 
@@ -315,6 +322,7 @@ class QdrantStore:
     ) -> list[dict]:
         """Combine dense and sparse retrieval using RRF."""
 
+        self._validate_top_k(top_k)
         if not query_text or not query_text.strip():
             raise ValueError("Search query cannot be empty.")
 
