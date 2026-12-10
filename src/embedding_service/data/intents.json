@@ -657,6 +657,950 @@
         "category": "Products",
         "status": "ACTIVE"
       }
-    }   
+    },
+  {
+    "intent_id": "Q.MEMBERSHIP.CLOSE",
+    "intent_name": "CloseMembershipAccount",
+    "description": "Terminate an individual's membership with the credit union entirely, including winding down all associated accounts and settling outstanding obligations.",
+    "sample_utterances": [
+      "I want to close my membership.",
+      "How do I become a non-member?",
+      "I'd like to resign my membership.",
+      "How do I cancel my membership with the credit union?",
+      "I want to leave the credit union."
+    ],
+    "metadata": {
+      "category": "Membership",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.MEMBERSHIP.ADDRESS",
+    "intent_name": "UpdateMemberAddress",
+    "description": "Update or change a member's residential or mailing address on file.",
+    "sample_utterances": [
+      "I moved, how do I update my address?",
+      "How do I change my mailing address?",
+      "I need to update my home address on my account.",
+      "My address changed. How do I notify you?",
+      "How do I update my contact address?"
+    ],
+    "metadata": {
+      "category": "Membership",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.MEMBERSHIP.DIVIDEND",
+    "intent_name": "GetMemberDividends",
+    "description": "Retrieve dividends paid to members on their share and deposit accounts, including dividend amounts and payment dates.",
+    "sample_utterances": [
+      "When do I get my member dividends?",
+      "How much dividend did I earn last quarter?",
+      "When are dividends paid out?",
+      "How do members earn dividends?",
+      "What dividend did I receive this year?"
+    ],
+    "metadata": {
+      "category": "Membership",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.MEMBERSHIP.BENEFITS",
+    "intent_name": "GetMemberBenefits",
+    "description": "Describe the benefits and perks available to credit union members beyond standard account features.",
+    "sample_utterances": [
+      "What benefits do members get?",
+      "What perks come with being a member?",
+      "What do members receive?",
+      "Are there member discounts?",
+      "What advantages do I get as a member?"
+    ],
+    "metadata": {
+      "category": "Membership",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.MEMBERSHIP.INFO",
+    "intent_name": "GetMemberProfile",
+    "description": "Retrieve a member's profile information, including personal details, membership number, and account affiliations.",
+    "sample_utterances": [
+      "What is my membership number?",
+      "Show me my member profile.",
+      "How do I find my member ID?",
+      "What are my membership details?",
+      "Where do I see my member information?"
+    ],
+    "metadata": {
+      "category": "Membership",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.LIST",
+    "intent_name": "ListMyAccounts",
+    "description": "List all accounts a member currently holds at the credit union, including account types and numbers.",
+    "sample_utterances": [
+      "What accounts do I have?",
+      "Show me all my accounts.",
+      "List my accounts.",
+      "What accounts are open in my name?",
+      "How many accounts do I have with you?"
+    ],
+    "metadata": {
+      "category": "AccountInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.OPEN",
+    "intent_name": "OpenNewAccount",
+    "description": "Initiate the process of opening a new deposit or share account, including required information and steps.",
+    "sample_utterances": [
+      "How do I open a new account?",
+      "I want to open a savings account.",
+      "How do I open a checking account?",
+      "I'd like to open a new share account.",
+      "What do I need to open an account?"
+    ],
+    "metadata": {
+      "category": "AccountOperations",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.CLOSE",
+    "intent_name": "CloseAccount",
+    "description": "Close a single existing deposit, share, or other account held by a member.",
+    "sample_utterances": [
+      "I want to close my checking account.",
+      "How do I close my savings account?",
+      "Cancel my money market account.",
+      "I'd like to close this account.",
+      "How do I terminate my certificate?"
+    ],
+    "metadata": {
+      "category": "AccountOperations",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.FREEZE",
+    "intent_name": "FreezeAccount",
+    "description": "Temporarily suspend or freeze an entire account to prevent transactions, typically for security reasons.",
+    "sample_utterances": [
+      "I need to freeze my account.",
+      "How do I suspend my account temporarily?",
+      "Freeze my checking account.",
+      "Can I pause my account?",
+      "I want to lock my account for now."
+    ],
+    "metadata": {
+      "category": "AccountSecurity",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.UPGRADE",
+    "intent_name": "UpgradeAccount",
+    "description": "Change or upgrade an existing account to a different tier or type with different features or fees.",
+    "sample_utterances": [
+      "Can I upgrade my checking account?",
+      "How do I switch to the premium account?",
+      "I want to change my account type.",
+      "Can I upgrade my savings account?",
+      "How do I move to a better account tier?"
+    ],
+    "metadata": {
+      "category": "AccountOperations",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.JOINT",
+    "intent_name": "GetJointAccountInfo",
+    "description": "Retrieve information about joint accounts, including co-owners, their rights, and account status.",
+    "sample_utterances": [
+      "Who else is on my joint account?",
+      "How does a joint account work?",
+      "Can I add a person to my account?",
+      "What are the rules for a joint account?",
+      "How do I add a joint owner?"
+    ],
+    "metadata": {
+      "category": "AccountInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.HOLD",
+    "intent_name": "GetFundsOnHold",
+    "description": "Check for holds placed on funds in an account, including the reason, amount, and expected release date.",
+    "sample_utterances": [
+      "Why is there a hold on my funds?",
+      "How long until the hold is released?",
+      "There's a hold on my deposit. Why?",
+      "When can I access my deposited funds?",
+      "Why is my money on hold?"
+    ],
+    "metadata": {
+      "category": "AccountInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.LIMIT",
+    "intent_name": "GetAccountLimits",
+    "description": "Retrieve the withdrawal, transfer, and daily limits applicable to a member's accounts.",
+    "sample_utterances": [
+      "What is my daily withdrawal limit?",
+      "How much can I withdraw per day?",
+      "What are my transfer limits?",
+      "What is the most I can take out of my account?",
+      "What are my account spending limits?"
+    ],
+    "metadata": {
+      "category": "AccountInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ACCOUNT.TITLE",
+    "intent_name": "ChangeAccountTitle",
+    "description": "Change the title or ownership of an account, such as converting between individual, joint, or estate accounts.",
+    "sample_utterances": [
+      "How do I change the name on my account?",
+      "I want to change my account title.",
+      "How do I make this account a joint one?",
+      "Convert my account to an estate account.",
+      "How do I update my account ownership?"
+    ],
+    "metadata": {
+      "category": "AccountOperations",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.TRANSFER.INTERNAL",
+    "intent_name": "TransferBetweenAccounts",
+    "description": "Move funds between the member's own accounts at the credit union.",
+    "sample_utterances": [
+      "Transfer money from my checking to savings.",
+      "Move $500 from my savings to my checking.",
+      "Transfer funds between my accounts.",
+      "I need to move money from one account to another.",
+      "Shift $200 to my savings account."
+    ],
+    "metadata": {
+      "category": "Transfers",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.TRANSFER.EXTERNAL",
+    "intent_name": "TransferToExternalAccount",
+    "description": "Send funds from a member's account to an external bank or account at another institution.",
+    "sample_utterances": [
+      "How do I send money to my other bank?",
+      "Transfer money to my external account.",
+      "I need to wire money to another bank.",
+      "How do I transfer to a different institution?",
+      "Send $1000 to my outside checking."
+    ],
+    "metadata": {
+      "category": "Transfers",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.TRANSFER.RECURRING",
+    "intent_name": "ScheduleRecurringTransfer",
+    "description": "Set up a recurring or scheduled transfer between accounts.",
+    "sample_utterances": [
+      "Set up a recurring transfer to savings.",
+      "I want a monthly automatic transfer.",
+      "How do I schedule a regular transfer?",
+      "Make an automatic transfer on the 1st of each month.",
+      "Set up a recurring transfer from checking to savings."
+    ],
+    "metadata": {
+      "category": "Transfers",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.TRANSFER.STATUS",
+    "intent_name": "CheckTransferStatus",
+    "description": "Check the status, progress, or completion of a pending or recent transfer.",
+    "sample_utterances": [
+      "Has my transfer gone through?",
+      "What's the status of my transfer?",
+      "Did my transfer complete?",
+      "When will my transfer arrive?",
+      "Check the status of my money transfer."
+    ],
+    "metadata": {
+      "category": "Transfers",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.TRANSFER.REVERSE",
+    "intent_name": "ReverseTransfer",
+    "description": "Cancel or reverse a transfer that has not yet been completed.",
+    "sample_utterances": [
+      "Cancel my transfer.",
+      "I made a mistake on my transfer. Undo it.",
+      "How do I reverse a pending transfer?",
+      "Stop my transfer.",
+      "I want to undo the transfer I just made."
+    ],
+    "metadata": {
+      "category": "Transfers",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.PAYMENT.BILL",
+    "intent_name": "PayBill",
+    "description": "Pay a bill or a third party using a member's account through bill pay.",
+    "sample_utterances": [
+      "I want to pay my electric bill.",
+      "How do I pay a bill from my checking?",
+      "Send a payment to my insurance company.",
+      "Pay my rent from my account.",
+      "How do I set up a bill payment?"
+    ],
+    "metadata": {
+      "category": "Payments",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.PAYMENT.CARD",
+    "intent_name": "PayDownCreditCard",
+    "description": "Make a payment toward a credit card balance from a member's account.",
+    "sample_utterances": [
+      "I want to pay down my credit card.",
+      "How do I pay my card balance?",
+      "Send a payment to my credit card.",
+      "Pay off my card from my checking.",
+      "I need to make a card payment."
+    ],
+    "metadata": {
+      "category": "Payments",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.PAYMENT.MINIMUM",
+    "intent_name": "GetMinimumPayment",
+    "description": "Retrieve the minimum payment amount due on a loan or credit card for the current billing cycle.",
+    "sample_utterances": [
+      "What is my minimum payment?",
+      "What's the minimum I need to pay this month?",
+      "How much is the minimum payment on my loan?",
+      "What is the minimum due?",
+      "How much do I have to pay at minimum?"
+    ],
+    "metadata": {
+      "category": "Payments",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.PAYMENT.AUTO",
+    "intent_name": "ManageAutoPay",
+    "description": "Enable, disable, or manage automatic payments on a member's accounts or cards.",
+    "sample_utterances": [
+      "Turn on autopay for my card.",
+      "How do I set up automatic payments?",
+      "Disable autopay on my loan.",
+      "Change my autopay amount.",
+      "I want payments to go out automatically."
+    ],
+    "metadata": {
+      "category": "Payments",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.PAYMENT.SCHEDULE",
+    "intent_name": "ScheduleRecurringPayment",
+    "description": "Schedule a one-time future payment or a recurring payment to a payee.",
+    "sample_utterances": [
+      "Schedule a payment for next month.",
+      "I want to set up a regular payment to my landlord.",
+      "Schedule a payment for the 15th.",
+      "Set up a recurring bill payment.",
+      "I want to make a payment on a future date."
+    ],
+    "metadata": {
+      "category": "Payments",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.DEPOSIT.METHOD",
+    "intent_name": "GetDepositMethods",
+    "description": "Explain the ways a member can deposit funds, including in-person, ATM, mobile check, and online methods.",
+    "sample_utterances": [
+      "How can I deposit money?",
+      "What deposit methods do you offer?",
+      "Can I deposit a check on my phone?",
+      "How do I deposit cash?",
+      "What are my deposit options?"
+    ],
+    "metadata": {
+      "category": "Deposits",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.DEPOSIT.CHECK",
+    "intent_name": "DepositCheck",
+    "description": "Initiate or explain the process of depositing a check, including mobile and ATM deposits.",
+    "sample_utterances": [
+      "How do I deposit a check?",
+      "I want to deposit this check by phone.",
+      "Can I use mobile check deposit?",
+      "How do I scan a check for deposit?",
+      "I need to deposit a check over the phone."
+    ],
+    "metadata": {
+      "category": "Deposits",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.WITHDRAWAL.METHOD",
+    "intent_name": "GetWithdrawalMethods",
+    "description": "Explain the ways a member can withdraw funds, including in-person, ATM, and electronic methods.",
+    "sample_utterances": [
+      "How can I withdraw money?",
+      "What are my withdrawal options?",
+      "How do I withdraw cash at the ATM?",
+      "Can I withdraw at the branch?",
+      "What methods can I use to take out money?"
+    ],
+    "metadata": {
+      "category": "Withdrawals",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.WITHDRAWAL.LIMIT",
+    "intent_name": "GetDailyWithdrawalLimit",
+    "description": "Retrieve the daily or per-transaction cash withdrawal limits for a member's accounts or card.",
+    "sample_utterances": [
+      "What's my daily ATM limit?",
+      "How much can I withdraw at the ATM per day?",
+      "What's the per-transaction cash limit?",
+      "Can I raise my ATM withdrawal limit?",
+      "How much cash can I take out at the ATM in a day?"
+    ],
+    "metadata": {
+      "category": "Withdrawals",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ATM.FEE",
+    "intent_name": "GetATMFees",
+    "description": "Retrieve ATM fees, including out-of-network surcharges and cash withdrawal fees.",
+    "sample_utterances": [
+      "Is there a fee to use an ATM?",
+      "How much do you charge for out-of-network ATM?",
+      "Are there ATM withdrawal fees?",
+      "Do I get charged to use an ATM outside your network?",
+      "What's the ATM fee?"
+    ],
+    "metadata": {
+      "category": "Fees",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.ATM.LOCATION",
+    "intent_name": "FindATM",
+    "description": "Find nearby or in-network ATMs, including locations and network membership.",
+    "sample_utterances": [
+      "Where is the nearest ATM?",
+      "Find an ATM near me.",
+      "Which ATMs are in your network?",
+      "Are there any ATMs in my area?",
+      "Where can I withdraw cash?"
+    ],
+    "metadata": {
+      "category": "BranchInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.AUTO.RATE",
+    "intent_name": "GetCurrentAutoLoanRates",
+    "description": "Retrieve the current auto loan interest rates offered by the credit union for various vehicle types and terms.",
+    "sample_utterances": [
+      "What are your current auto loan rates?",
+      "What's the interest rate on a car loan?",
+      "Show me your auto financing rates.",
+      "What do you charge for a car loan?",
+      "What's the APR on an auto loan?"
+    ],
+    "metadata": {
+      "category": "LoanRates",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.AUTO.ELIGIBILITY",
+    "intent_name": "CheckAutoLoanEligibility",
+    "description": "Determine whether a member or applicant qualifies for an auto loan based on eligibility requirements.",
+    "sample_utterances": [
+      "Am I eligible for an auto loan?",
+      "Do I qualify for a car loan?",
+      "What do I need to get a car loan?",
+      "Can I get approved for an auto loan?",
+      "What are the requirements for a car loan?"
+    ],
+    "metadata": {
+      "category": "LoanEligibility",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.AUTO.APPLICATION",
+    "intent_name": "StartAutoLoanApplication",
+    "description": "Initiate the process of applying for an auto loan, including required information and steps.",
+    "sample_utterances": [
+      "I want to apply for a car loan.",
+      "How do I start an auto loan application?",
+      "Where do I apply for a car loan?",
+      "Help me get a car loan.",
+      "I need to finance a car. How do I start?"
+    ],
+    "metadata": {
+      "category": "LoanApplication",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.AUTO.PAYOFF",
+    "intent_name": "GetAutoLoanPayoff",
+    "description": "Retrieve the payoff amount for an auto loan, including any prepayment adjustments.",
+    "sample_utterances": [
+      "What's my auto loan payoff amount?",
+      "How much do I need to pay to settle my car loan?",
+      "What is my car loan payoff?",
+      "How much to pay off my auto loan early?",
+      "Give me a payoff quote for my car loan."
+    ],
+    "metadata": {
+      "category": "LoanInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.PERSONAL.RATE",
+    "intent_name": "GetPersonalLoanRates",
+    "description": "Retrieve the interest rates offered on personal loans, including unsecured and secured options.",
+    "sample_utterances": [
+      "What are your personal loan rates?",
+      "What's the interest on a personal loan?",
+      "Show me personal loan APRs.",
+      "How much do you charge for a personal loan?",
+      "What's the rate on a personal loan?"
+    ],
+    "metadata": {
+      "category": "LoanRates",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.PERSONAL.ELIGIBILITY",
+    "intent_name": "CheckPersonalLoanEligibility",
+    "description": "Determine whether a member or applicant qualifies for a personal loan.",
+    "sample_utterances": [
+      "Am I eligible for a personal loan?",
+      "Do I qualify for a personal loan?",
+      "What do I need for a personal loan?",
+      "Can I get a personal loan approved?",
+      "What are the personal loan requirements?"
+    ],
+    "metadata": {
+      "category": "LoanEligibility",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.PERSONAL.APPLICATION",
+    "intent_name": "StartPersonalLoanApplication",
+    "description": "Initiate the process of applying for a personal loan.",
+    "sample_utterances": [
+      "I want to apply for a personal loan.",
+      "How do I get a personal loan?",
+      "Start a personal loan application.",
+      "How do I borrow money from the credit union?",
+      "I need a personal loan. How do I apply?"
+    ],
+    "metadata": {
+      "category": "LoanApplication",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.BALANCE",
+    "intent_name": "GetLoanBalance",
+    "description": "Retrieve the current outstanding balance on a member's loan.",
+    "sample_utterances": [
+      "What is my loan balance?",
+      "How much do I still owe on my loan?",
+      "Check my loan balance.",
+      "What's left on my loan?",
+      "How much is remaining on my loan?"
+    ],
+    "metadata": {
+      "category": "LoanInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.PAYOFF",
+    "intent_name": "GetLoanPayoffQuote",
+    "description": "Retrieve the total payoff amount for a loan, including principal, interest, and any applicable fees.",
+    "sample_utterances": [
+      "What's my loan payoff amount?",
+      "How much to pay off my loan in full?",
+      "Give me a payoff quote.",
+      "What does it cost to settle my loan?",
+      "How much to pay off my loan early?"
+    ],
+    "metadata": {
+      "category": "LoanInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.PREPAYMENT",
+    "intent_name": "GetPrepaymentPenalty",
+    "description": "Retrieve information about prepayment penalties or early payoff charges on a loan.",
+    "sample_utterances": [
+      "Is there a penalty for paying off early?",
+      "Do you charge to prepay my loan?",
+      "What are the early payoff fees?",
+      "Can I pay off my loan early without a fee?",
+      "Is there a prepayment penalty?"
+    ],
+    "metadata": {
+      "category": "LoanInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.STATUS",
+    "intent_name": "CheckLoanApplicationStatus",
+    "description": "Check the status and progress of a loan application or an existing loan.",
+    "sample_utterances": [
+      "What's the status of my loan application?",
+      "Has my loan been approved?",
+      "Where is my loan application?",
+      "Did my loan go through?",
+      "Check on my loan application."
+    ],
+    "metadata": {
+      "category": "LoanApplication",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.REFI",
+    "intent_name": "GetRefinancingOptions",
+    "description": "Retrieve refinancing options for an existing loan, including potential new rates and terms.",
+    "sample_utterances": [
+      "Can I refinance my loan?",
+      "What are my refinancing options?",
+      "How do I refinance my car loan?",
+      "Would refinancing lower my rate?",
+      "I want to refinance. What can I get?"
+    ],
+    "metadata": {
+      "category": "LoanRefinancing",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.MODIFICATION",
+    "intent_name": "RequestLoanModification",
+    "description": "Request a modification to loan terms, such as interest rate, payment amount, or term length, often due to financial hardship.",
+    "sample_utterances": [
+      "I need to modify my loan.",
+      "Can I get my loan terms changed?",
+      "I'm having trouble paying. Can you help?",
+      "How do I request a loan modification?",
+      "Can I lower my loan payment?"
+    ],
+    "metadata": {
+      "category": "LoanRefinancing",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.LOAN.PAYMENT.PLAN",
+    "intent_name": "GetLoanPaymentSchedule",
+    "description": "Retrieve the amortization or payment schedule for a loan, showing payments over the life of the loan.",
+    "sample_utterances": [
+      "Show me my loan payment schedule.",
+      "What does my loan payment look like over time?",
+      "Give me my amortization schedule.",
+      "When do my loan payments end?",
+      "Show me my loan's payment breakdown."
+    ],
+    "metadata": {
+      "category": "LoanInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.BALANCE",
+    "intent_name": "GetCardBalance",
+    "description": "Retrieve the current balance on a credit card account, including statement and current balance.",
+    "sample_utterances": [
+      "What is my credit card balance?",
+      "How much do I owe on my card?",
+      "Check my card balance.",
+      "What's my card statement balance?",
+      "How much is on my credit card?"
+    ],
+    "metadata": {
+      "category": "CardInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.PAYMENT.DUE",
+    "intent_name": "GetCardPaymentDue",
+    "description": "Retrieve the payment amount due and due date for a credit card's current billing cycle.",
+    "sample_utterances": [
+      "When is my card payment due?",
+      "How much is due on my card?",
+      "What's my card payment due date?",
+      "How much do I need to pay on my card?",
+      "When do I have to pay my card?"
+    ],
+    "metadata": {
+      "category": "CardInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.REWARDS",
+    "intent_name": "GetCardRewards",
+    "description": "Retrieve the rewards balance and points accumulated on a rewards credit card.",
+    "sample_utterances": [
+      "How many reward points do I have?",
+      "What's my rewards balance?",
+      "Check my card rewards.",
+      "How many points have I earned?",
+      "What rewards do I have on my card?"
+    ],
+    "metadata": {
+      "category": "CardInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.REWARDS.REDEEM",
+    "intent_name": "RedeemCardRewards",
+    "description": "Initiate the process of redeeming credit card rewards for cash, statement credit, or other options.",
+    "sample_utterances": [
+      "I want to redeem my rewards.",
+      "How do I cash out my points?",
+      "Redeem my card rewards for a statement credit.",
+      "How do I use my rewards points?",
+      "I want to spend my reward points."
+    ],
+    "metadata": {
+      "category": "CardInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.DISPUTE",
+    "intent_name": "DisputeCardTransaction",
+    "description": "Initiate a dispute for an unrecognized, incorrect, or erroneous charge on a credit or debit card.",
+    "sample_utterances": [
+      "I want to dispute a charge.",
+      "There's a wrong charge on my card.",
+      "I don't recognize this transaction. I want to dispute it.",
+      "How do I challenge a card charge?",
+      "I need to contest a card transaction."
+    ],
+    "metadata": {
+      "category": "CardSecurity",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.FRAUD",
+    "intent_name": "ReportCardFraud",
+    "description": "Report suspected fraud or unauthorized use on a card that is still in the member's possession and request protective action.",
+    "sample_utterances": [
+      "I think my card is being used fraudulently.",
+      "Someone used my card without permission.",
+      "I suspect fraud on my card.",
+      "Report unauthorized card use.",
+      "My card was used without me."
+    ],
+    "metadata": {
+      "category": "CardSecurity",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.CASH.ADVANCE",
+    "intent_name": "GetCashAdvanceOptions",
+    "description": "Retrieve options, limits, and fees for a credit card cash advance.",
+    "sample_utterances": [
+      "Can I get a cash advance?",
+      "How do I get a cash advance on my card?",
+      "What's the cash advance limit?",
+      "How much can I cash out on my card?",
+      "Do you offer cash advances?"
+    ],
+    "metadata": {
+      "category": "CardInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.FOREIGN.FEE",
+    "intent_name": "GetForeignTransactionFee",
+    "description": "Retrieve the foreign transaction fee applied to purchases made in a currency other than the card's base currency.",
+    "sample_utterances": [
+      "Is there a foreign transaction fee?",
+      "Do you charge for international purchases?",
+      "What's the fee for using my card abroad?",
+      "Are there fees for overseas transactions?",
+      "Do I pay extra for foreign purchases?"
+    ],
+    "metadata": {
+      "category": "Fees",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.ACTIVATE",
+    "intent_name": "ActivateNewCard",
+    "description": "Initiate the activation of a new or replacement credit or debit card.",
+    "sample_utterances": [
+      "How do I activate my new card?",
+      "I received my card. How do I activate it?",
+      "Activate my card.",
+      "How do I set up my new card?",
+      "My new card arrived. What's next?"
+    ],
+    "metadata": {
+      "category": "CardServices",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.LOCK",
+    "intent_name": "LockOrUnlockCard",
+    "description": "Temporarily lock or unlock a card to block or restore transactions.",
+    "sample_utterances": [
+      "Lock my card.",
+      "Temporarily block my card.",
+      "Unlock my card.",
+      "Freeze my card for a bit.",
+      "I want to pause my card."
+    ],
+    "metadata": {
+      "category": "CardSecurity",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.CARD.EXPIRY",
+    "intent_name": "GetCardExpiryDate",
+    "description": "Retrieve the expiration date of a credit or debit card.",
+    "sample_utterances": [
+      "When does my card expire?",
+      "What's my card's expiration date?",
+      "How long until my card expires?",
+      "Check my card expiration.",
+      "What month does my card expire?"
+    ],
+    "metadata": {
+      "category": "CardInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.DIVIDEND.RATE",
+    "intent_name": "GetDividendRate",
+    "description": "Retrieve the dividend rate or yield paid on member share and deposit accounts.",
+    "sample_utterances": [
+      "What is the current dividend rate?",
+      "What dividend rate do you pay?",
+      "How much dividend do members earn?",
+      "What's the dividend yield on shares?",
+      "What rate do I earn on my share account?"
+    ],
+    "metadata": {
+      "category": "DepositRates",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.DIVIDEND.CALCULATE",
+    "intent_name": "CalculateDividend",
+    "description": "Calculate the estimated dividend earnings on a member's account balance over a given period.",
+    "sample_utterances": [
+      "How much dividend will I earn this quarter?",
+      "Calculate my dividend on my balance.",
+      "Estimate my dividend earnings.",
+      "How much will I earn in dividends on $10,000?",
+      "What dividend will I get this year?"
+    ],
+    "metadata": {
+      "category": "FinancialCalculation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.INSTITUTION.NAME",
+    "intent_name": "FindCreditUnionByName",
+    "description": "Look up a credit union by its name or a partial name match.",
+    "sample_utterances": [
+      "Do you have a credit union called X?",
+      "Find the credit union named X.",
+      "Is there a credit union called X?",
+      "Look up X credit union.",
+      "Which credit union is called X?"
+    ],
+    "metadata": {
+      "category": "InstitutionInformation",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "intent_id": "Q.INSTITUTION.SAFETY",
+    "intent_name": "GetDepositInsuranceInfo",
+    "description": "Explain deposit insurance coverage, including NCUA insurance limits and how member deposits are protected.",
+    "sample_utterances": [
+      "Are my deposits insured?",
+      "How much is my money protected?",
+      "What is the insurance limit on deposits?",
+      "Is my money safe at a credit union?",
+      "How does NCUA insurance work?"
+    ],
+    "metadata": {
+      "category": "InstitutionInformation",
+      "status": "ACTIVE"
+    }
+  } 
   ]
 }
