@@ -6,6 +6,7 @@ from pathlib import Path
 from app.config import DEFAULT_TOP_K, INTENTS_PATH
 from app.embed_app import EmbeddingService
 from app.intent_document_builder import IntentDocumentBuilder
+from app.qwen_intent_selector import QwenIntentSelector
 from app.vector_stores.qdrant_store import QdrantStore
 
 
@@ -61,6 +62,7 @@ def run_search(
     """Run interactive Dense, Sparse, and Hybrid intent search."""
 
     store.ensure_collection(create_if_missing=False)
+    intent_selector = QwenIntentSelector()
 
     print("\n========== INTENT SEARCH ==========")
     print("Retrieval: Dense BGE | Sparse BM25 | Hybrid RRF")
@@ -117,6 +119,56 @@ def run_search(
             top_k=top_k,
         )
 
+        # Union the retrieval lists so Qwen can review candidates found by any method.
+        candidates_by_id = {}
+        for source, result_set in (
+            ("dense", dense_results),
+            ("sparse", sparse_results),
+            ("hybrid", hybrid_results),
+        ):
+            for result in result_set:
+                intent_id = result["intent_id"]
+                candidate = candidates_by_id.setdefault(
+                    intent_id,
+                    {
+                        "intent_id": intent_id,
+                        "intent_name": result["intent_name"],
+                        "document": result.get("document", ""),
+                        "retrieval_scores": {},
+                        "retrieved_by": [],
+                    },
+                )
+                candidate["retrieval_scores"][source] = float(result["score"])
+                candidate["retrieved_by"].append(source)
+        qwen_candidates = list(candidates_by_id.values())
+
+        # Qwen verifies the semantic match using intent text and method-specific scores.
+        try:
+            selection = intent_selector.select_intent(query, qwen_candidates)
+        except (ConnectionError, RuntimeError, ValueError) as exc:
+            print(f"\nQwen intent selection failed: {exc}")
+            continue
+
+        if selection["intent_id"] is None:
+            if hybrid_results:
+                selected = candidates_by_id[hybrid_results[0]["intent_id"]]
+                print("\nQwen found no confident match; falling back to the top RRF result.")
+                print("\n========== RRF FALLBACK INTENT ==========")
+                print(f"Intent: {selected['intent_name']}")
+                print(f"Intent ID: {selected['intent_id']}")
+                print(f"Hybrid RRF score: {selected['retrieval_scores']['hybrid']:.6f}")
+            else:
+                print("\nQwen found no confident match, and hybrid retrieval returned no fallback candidate.")
+        else:
+            selected = candidates_by_id[selection["intent_id"]]
+            print("\n========== QWEN SELECTED INTENT ==========")
+            print(f"Intent: {selected['intent_name']}")
+            print(f"Intent ID: {selected['intent_id']}")
+            for method, score in selected["retrieval_scores"].items():
+                label = {"dense": "Dense", "sparse": "Sparse BM25", "hybrid": "Hybrid RRF"}[method]
+                print(f"{label} score: {score:.6f}")
+            if selection.get("reason"):
+                print(f"Reason: {selection['reason']}")
         # Display all three result sets.
         print(f"\nQuery: {query}")
         print(f"Showing top {top_k} results per retrieval method.")
@@ -275,3 +327,5 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
