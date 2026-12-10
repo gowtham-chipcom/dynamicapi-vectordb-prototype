@@ -246,6 +246,7 @@ class QdrantStore:
                 "intent_name": (point.payload or {}).get(
                     "intent_name", "Unknown Intent"
                 ),
+                "document": (point.payload or {}).get("document", ""),
                 "score": point.score,
             }
             for point in points
@@ -365,3 +366,4 @@ class QdrantStore:
 
     def close(self) -> None:
         self.client.close()
+
