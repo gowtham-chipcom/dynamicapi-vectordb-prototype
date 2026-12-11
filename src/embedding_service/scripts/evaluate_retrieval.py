@@ -4,6 +4,10 @@ Evaluate dense, sparse (BM25), and hybrid (RRF) intent retrieval.
 Run from the embedding service project root:
     python scripts/evaluate_retrieval.py
 
+QdrantStore returns intent-level results: representation matches are grouped
+by intent_id before they reach this evaluator. Therefore Recall@K and MRR are
+measured over unique intents, not individual description/utterance points.
+
 Retrieval latency excludes query-embedding generation. It measures the Qdrant
 search calls only, so the three retrieval methods can be compared fairly.
 """
@@ -29,6 +33,7 @@ from app.vector_stores.qdrant_store import QdrantStore
 TEST_QUERIES_PATH = INTENTS_PATH.parent / "test_queries.json"
 TOP_K = max(5, DEFAULT_TOP_K)
 LATENCY_RUNS = 3
+METRIC_CUTOFFS = (1, 3, 5)
 METHODS = ("Dense", "Sparse (BM25)", "Hybrid (RRF)")
 
 
@@ -44,6 +49,8 @@ def load_test_queries(path: Path) -> list[dict]:
         raise ValueError("Dataset must contain a non-empty 'test_queries' list.")
 
     required_fields = ("query_id", "query", "expected_intent_id")
+    seen_query_ids = set()
+
     for index, item in enumerate(queries, start=1):
         if not isinstance(item, dict) or any(
             not isinstance(item.get(field), str) or not item[field].strip()
@@ -54,7 +61,44 @@ def load_test_queries(path: Path) -> list[dict]:
                 f"{', '.join(required_fields)}."
             )
 
+        query_id = item["query_id"].strip()
+        if query_id in seen_query_ids:
+            raise ValueError(f"Duplicate query_id in test dataset: {query_id}")
+        seen_query_ids.add(query_id)
+
     return queries
+
+
+def validate_intent_results(results: list[dict], query_id: str, method_name: str) -> list[dict]:
+    """Ensure each ranked result is one unique intent candidate."""
+    if not isinstance(results, list):
+        raise RuntimeError(
+            f"{method_name} returned an invalid result for query {query_id}: expected a list."
+        )
+
+    seen_intent_ids = set()
+    for rank, item in enumerate(results, start=1):
+        if not isinstance(item, dict):
+            raise RuntimeError(
+                f"{method_name} returned a non-object result at rank {rank} "
+                f"for query {query_id}."
+            )
+
+        intent_id = item.get("intent_id")
+        if not isinstance(intent_id, str) or not intent_id.strip():
+            raise RuntimeError(
+                f"{method_name} returned a result without a valid intent_id "
+                f"at rank {rank} for query {query_id}."
+            )
+
+        if intent_id in seen_intent_ids:
+            raise RuntimeError(
+                f"{method_name} returned duplicate intent_id '{intent_id}' "
+                f"for query {query_id}. QdrantStore must group representations by intent."
+            )
+        seen_intent_ids.add(intent_id)
+
+    return results
 
 
 def calculate_metrics(
@@ -70,13 +114,13 @@ def calculate_metrics(
         )
 
     total = len(queries)
-    hits = {k: 0 for k in (1, 3, 5)}
+    hits = {k: 0 for k in METRIC_CUTOFFS}
     reciprocal_ranks = []
     misses = []
 
     for query, results in zip(queries, results_by_query):
         expected_id = query["expected_intent_id"]
-        retrieved_ids = [item.get("intent_id") for item in results]
+        retrieved_ids = [item["intent_id"] for item in results]
 
         rank = (
             retrieved_ids.index(expected_id) + 1
@@ -107,9 +151,9 @@ def calculate_metrics(
 
 
 def percentile_95(values: list[float]) -> float:
-    # NumPy's linear percentile interpolation; values are milliseconds.
     if not values:
-        raise ValueError("Cannot calculate P95 for an empty latency sample.")
+        raise ValueError("Cannot calculate P95 latency from an empty list.")
+    # NumPy's linear percentile interpolation; values are milliseconds.
     return float(np.percentile(values, 95))
 
 
@@ -134,6 +178,8 @@ def main() -> int:
                 "query_vector": vector.tolist(),
             })
 
+        # Each QdrantStore search method returns top-K unique intents after
+        # grouping matching description/utterance representations by intent_id.
         search_functions = {
             "Dense": lambda item: store.search_dense(
                 query_vector=item["query_vector"],
@@ -152,8 +198,11 @@ def main() -> int:
 
         # Warm up each search path once; warm-up calls are excluded from timing.
         warmup_item = prepared[0]
-        for search in search_functions.values():
-            search(warmup_item)
+        for method_name, search in search_functions.items():
+            warmup_results = search(warmup_item)
+            validate_intent_results(
+                warmup_results, warmup_item["query_id"], method_name
+            )
 
         results_by_method = {name: [] for name in METHODS}
         latencies_by_method = {name: [] for name in METHODS}
@@ -167,6 +216,10 @@ def main() -> int:
                     elapsed_ms = (time.perf_counter() - start) * 1000
                     latencies_by_method[method_name].append(elapsed_ms)
 
+                    results = validate_intent_results(
+                        results, item["query_id"], method_name
+                    )
+
                     # First measured run supplies ranking metrics.
                     if repetition == 0:
                         results_by_method[method_name].append(results)
@@ -177,8 +230,9 @@ def main() -> int:
         }
 
         print("\n========== RETRIEVAL EVALUATION ==========")
-        print(f"Queries: {len(queries)} | Top-K: {TOP_K}")
+        print(f"Queries: {len(queries)} | Unique-intent Top-K: {TOP_K}")
         print(f"Latency repetitions per query: {LATENCY_RUNS}")
+        print("Ranking unit: unique intent_id (not individual representations)")
         print("Latency scope: Qdrant retrieval calls only (embedding excluded)\n")
 
         header = (

@@ -31,6 +31,9 @@ def run_ingest(
 
     records, warnings = builder.build_all_with_stats()
 
+    if not records:
+        raise ValueError("No valid intent representations were generated.")
+
     inserted_count, updated_count = store.upsert_intents(records)
 
     print("\n========== INTENT INGESTION ==========\n")
@@ -41,7 +44,10 @@ def run_ingest(
     if warnings:
         print()
 
-    print(f"Total intents loaded: {len(records)}")
+    unique_intents = len({record["intent_id"] for record in records})
+
+    print(f"Total unique intents loaded: {unique_intents}")
+    print(f"Total representations generated: {len(records)}")
     print(f"Dense embeddings generated: {len(records)}")
     print(f"Sparse BM25 documents indexed: {len(records)}")
     print(f"New points inserted: {inserted_count}")
@@ -119,8 +125,11 @@ def run_search(
             top_k=top_k,
         )
 
-        # Union the retrieval lists so Qwen can review candidates found by any method.
+        # Merge retrieval results into one candidate per intent.
+        # Keep scores separated by method: dense, BM25, and RRF scores
+        # are on different scales and must not be compared directly.
         candidates_by_id = {}
+
         for source, result_set in (
             ("dense", dense_results),
             ("sparse", sparse_results),
@@ -128,18 +137,76 @@ def run_search(
         ):
             for result in result_set:
                 intent_id = result["intent_id"]
+
                 candidate = candidates_by_id.setdefault(
                     intent_id,
                     {
                         "intent_id": intent_id,
                         "intent_name": result["intent_name"],
-                        "document": result.get("document", ""),
+                        "best_matches_by_method": {},
+                        "matched_representations": {},
                         "retrieval_scores": {},
                         "retrieved_by": [],
                     },
                 )
+
                 candidate["retrieval_scores"][source] = float(result["score"])
-                candidate["retrieved_by"].append(source)
+
+                if source not in candidate["retrieved_by"]:
+                    candidate["retrieved_by"].append(source)
+
+                best_match = result.get("best_match")
+                if best_match:
+                    candidate["best_matches_by_method"][source] = best_match
+
+                representations = list(
+                    result.get("matched_representations", [])
+                )
+
+                # Include best_match defensively if it is absent from the list.
+                if best_match:
+                    best_match_id = best_match.get("representation_id")
+                    if best_match_id and not any(
+                        item.get("representation_id") == best_match_id
+                        for item in representations
+                    ):
+                        representations.append(best_match)
+
+                for representation in representations:
+                    representation_id = representation.get("representation_id")
+                    if not representation_id:
+                        continue
+
+                    merged = candidate["matched_representations"].setdefault(
+                        representation_id,
+                        {
+                            "representation_id": representation_id,
+                            "representation_type": representation.get(
+                                "representation_type", ""
+                            ),
+                            "representation_index": representation.get(
+                                "representation_index", 0
+                            ),
+                            "text": representation.get("text", ""),
+                            "retrieval_scores": {},
+                            "retrieved_by": [],
+                        },
+                    )
+
+                    if representation.get("score") is not None:
+                        merged["retrieval_scores"][source] = float(
+                            representation["score"]
+                        )
+
+                    if source not in merged["retrieved_by"]:
+                        merged["retrieved_by"].append(source)
+
+        # Convert representation lookup dictionaries into lists for Qwen.
+        for candidate in candidates_by_id.values():
+            candidate["matched_representations"] = list(
+                candidate["matched_representations"].values()
+            )
+
         qwen_candidates = list(candidates_by_id.values())
 
         # Qwen verifies the semantic match using intent text and method-specific scores.
@@ -150,15 +217,12 @@ def run_search(
             continue
 
         if selection["intent_id"] is None:
-            if hybrid_results:
-                selected = candidates_by_id[hybrid_results[0]["intent_id"]]
-                print("\nQwen found no confident match; falling back to the top RRF result.")
-                print("\n========== RRF FALLBACK INTENT ==========")
-                print(f"Intent: {selected['intent_name']}")
-                print(f"Intent ID: {selected['intent_id']}")
-                print(f"Hybrid RRF score: {selected['retrieval_scores']['hybrid']:.6f}")
-            else:
-                print("\nQwen found no confident match, and hybrid retrieval returned no fallback candidate.")
+            # Respect Qwen's no-match decision instead of silently selecting
+            # the top RRF candidate.
+            print("\n========== NO INTENT MATCH ==========")
+            print("Qwen did not find a sufficiently relevant candidate.")
+            if selection.get("reason"):
+                print(f"Reason: {selection['reason']}")
         else:
             selected = candidates_by_id[selection["intent_id"]]
             print("\n========== QWEN SELECTED INTENT ==========")
@@ -169,6 +233,13 @@ def run_search(
                 print(f"{label} score: {score:.6f}")
             if selection.get("reason"):
                 print(f"Reason: {selection['reason']}")
+
+            for method, match in selected.get("best_matches_by_method", {}).items():
+                match_type = match.get("representation_type", "unknown")
+                print(
+                    f"Best {method} evidence ({match_type}): "
+                    f"{match.get('text', '')}"
+                )
         # Display all three result sets.
         print(f"\nQuery: {query}")
         print(f"Showing top {top_k} results per retrieval method.")

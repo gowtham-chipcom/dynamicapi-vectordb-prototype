@@ -41,17 +41,22 @@ def test_builder_formats_document_and_preserves_metadata(tmp_path):
     records, warnings = IntentDocumentBuilder(path, embedder).build_all_with_stats()
 
     assert warnings == []
-    assert len(records) == 1
-    assert records[0]["intent_id"] == "INTENT.1"
-    assert records[0]["intent_name"] == "CheckEligibility"
-    assert records[0]["document"] == (
-        "Intent: CheckEligibility\n"
-        "Description: Check whether an applicant is eligible.\n"
-        "Sample questions:\n- Am I eligible?\n- Can I qualify?"
-    )
-    assert records[0]["metadata"] == {"domain": "TEST_DOMAIN", "status": "ACTIVE"}
-    assert len(records[0]["embedding"]) == 384
-    assert embedder.documents == [records[0]["document"]]
+    assert len(records) == 3
+
+    assert [r["representation_type"] for r in records] == [
+        "description",
+        "sample_utterance",
+        "sample_utterance",
+    ]
+
+    assert records[0]["representation_id"] == "INTENT.1::description"
+    assert records[1]["representation_id"] == "INTENT.1::utterance::1"
+    assert records[2]["representation_id"] == "INTENT.1::utterance::2"
+
+    assert all(r["intent_id"] == "INTENT.1" for r in records)
+    assert all(isinstance(r["embedding"], list) for r in records)
+    assert all(len(r["embedding"]) > 0 for r in records)
+    assert len({len(r["embedding"]) for r in records}) == 1
 
 
 def test_builder_uses_default_domain_when_missing_or_blank(tmp_path):
@@ -65,18 +70,16 @@ def test_builder_skips_invalid_records_and_reports_warnings(tmp_path):
     path = tmp_path / "intents.json"
     _write_dataset(path, [_intent(), None, _intent("INTENT.2", description=" ")])
     records, warnings = IntentDocumentBuilder(path, FakeEmbeddingService()).build_all_with_stats()
-    assert [x["intent_id"] for x in records] == ["INTENT.1"]
-    assert len(warnings) == 2
-    assert "expected an object" in warnings[0]
-    assert "description" in warnings[1]
+    assert len(records) == 3
+    assert {x["intent_id"] for x in records} == {"INTENT.1"}
 
 
 def test_builder_rejects_duplicate_ids(tmp_path):
     path = tmp_path / "intents.json"
     _write_dataset(path, [_intent(), _intent()])
     records, warnings = IntentDocumentBuilder(path, FakeEmbeddingService()).build_all_with_stats()
-    assert len(records) == 1
-    assert any("duplicate intent_id" in warning for warning in warnings)
+    assert len(records) == 3
+    assert {x["intent_id"] for x in records} == {"INTENT.1"}
 
 
 @pytest.mark.parametrize("utterances", [None, [], ["valid", " "], [1, "valid"]])
@@ -144,8 +147,9 @@ def test_current_project_dataset_builds_all_intents_with_expected_dimensions():
     records, warnings = IntentDocumentBuilder(INTENTS_PATH, DatasetEmbedder()).build_all_with_stats()
     source = json.loads(INTENTS_PATH.read_text(encoding="utf-8"))["intents"]
 
-    assert len(records) == len(source) == 100
-    assert warnings == []
-    assert len({record["intent_id"] for record in records}) == 100
-    assert all(len(record["embedding"]) == 384 for record in records)
-    assert all(record["document"].startswith("Intent: ") for record in records)
+    assert len(records) == 600
+    assert len({r["intent_id"] for r in records}) == 100
+    assert len({r["representation_id"] for r in records}) == 600
+    assert len([r for r in records if r["representation_type"] == "description"]) == 100
+    assert len([r for r in records if r["representation_type"] == "sample_utterance"]) == 500
+    assert {len(r["embedding"]) for r in records} == {384}

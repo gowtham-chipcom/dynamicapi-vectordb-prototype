@@ -130,32 +130,87 @@ class IntentDocumentBuilder:
             f"Sample questions:\n{utterances}"
         )
 
-    def build_all_with_stats(self) -> tuple[list[dict], list[str]]:
-        """Build embedded intent payloads and return (records, validation_warnings)."""
-        intents, warnings, domain = self.load_validated_intents()
+   
+    def build_representation_texts(self, intent: dict) -> list[dict]:
+        """
+        Create independent searchable representations for one intent.
 
-        documents = [self.build_document(intent) for intent in intents]
-        embeddings = self.embedding_service.generate_document_embeddings(documents)
-        if len(embeddings) != len(documents):
-            raise ValueError(
-                "Embedding count mismatch: "
-                f"expected {len(documents)}, received {len(embeddings)}."
-            )
+        One description representation and one representation
+        for each sample utterance.
+        """
+        representations = []
 
-        results = []
-        for intent, document, embedding in zip(intents, documents, embeddings):
-            results.append({
-                "intent_id": intent["intent_id"],
-                "intent_name": intent["intent_name"],
-                "document": document,
-                "embedding": embedding.tolist(),
-                "metadata": {
-                    "domain": domain,
-                    **intent["metadata"],
-                },
+        # Representation 1: Intent description
+        representations.append({
+            "representation_id": f"{intent['intent_id']}::description",
+            "representation_type": "description",
+            "representation_index": 0,
+            "text": (
+                f"Intent: {intent['intent_name']}\n"
+                f"Description: {intent['description']}"
+            ),
+        })
+
+        # Representations 2..N: Individual sample utterances
+        for index, utterance in enumerate(
+            intent["sample_utterances"], start=1
+        ):
+            representations.append({
+                "representation_id": (
+                    f"{intent['intent_id']}::utterance::{index}"
+                ),
+                "representation_type": "sample_utterance",
+                "representation_index": index,
+                "text": utterance,
             })
 
-        return results, warnings
+        return representations
+
+    def build_all_with_stats(self) -> tuple[list[dict], list[str]]:
+        """
+        Build independently embedded representations for all valid intents.
+        Returns (representation_records, validation_warnings).
+        """
+        intents, warnings, domain = self.load_validated_intents()
+
+        representations = []
+
+        for intent in intents:
+            intent_representations = self.build_representation_texts(intent)
+
+            for representation in intent_representations:
+                representations.append({
+                    **representation,
+                    "intent_id": intent["intent_id"],
+                    "intent_name": intent["intent_name"],
+                    "document": representation["text"],
+                    "metadata": {
+                        "domain": domain,
+                        **intent["metadata"],
+                    },
+                })
+
+        documents = [
+            representation["text"]
+            for representation in representations
+        ]
+
+        embeddings = self.embedding_service.generate_document_embeddings(
+            documents
+        )
+
+        if len(embeddings) != len(representations):
+            raise ValueError(
+                "Embedding count mismatch: "
+                f"expected {len(representations)}, "
+                f"received {len(embeddings)}."
+            )
+
+        for representation, embedding in zip(representations, embeddings):
+            representation["embedding"] = embedding.tolist()
+
+        return representations, warnings
+
 
     def build_all(self) -> list[dict]:
         """Build embedded intent payloads for all valid intents."""
