@@ -37,8 +37,8 @@ class QdrantStore:
         self.client = QdrantClient(url=self.url)
 
     @staticmethod
-    def generate_point_id(intent_id: str) -> str:
-        return str(uuid.uuid5(uuid.NAMESPACE_DNS, intent_id))
+    def generate_point_id(representation_id: str) -> str:
+        return str(uuid.uuid5(uuid.NAMESPACE_DNS, representation_id))
 
     def _wrap_qdrant_call(self, action: str, func):
         try:
@@ -168,8 +168,9 @@ class QdrantStore:
 
         self.validate_collection_config()
 
+    
     def upsert_intents(self, intents: list[dict]) -> tuple[int, int]:
-        """Upsert dense embeddings and BM25 sparse documents."""
+        """Upsert independent dense and BM25 representations."""
 
         if not intents:
             return 0, 0
@@ -178,19 +179,27 @@ class QdrantStore:
 
         points = []
         point_ids = []
+        seen_ids = set()
 
         for intent in intents:
             embedding = intent["embedding"]
             document = intent["document"]
+            representation_id = intent["representation_id"]
+
+            if representation_id in seen_ids:
+                raise ValueError(
+                    f"Duplicate representation ID: '{representation_id}'."
+                )
+            seen_ids.add(representation_id)
 
             if len(embedding) != self.vector_size:
                 raise ValueError(
                     f"Embedding dimension mismatch for "
-                    f"'{intent['intent_id']}': "
+                    f"'{representation_id}': "
                     f"expected {self.vector_size}, got {len(embedding)}."
                 )
 
-            point_id = self.generate_point_id(intent["intent_id"])
+            point_id = self.generate_point_id(representation_id)
             point_ids.append(point_id)
 
             points.append(
@@ -204,10 +213,14 @@ class QdrantStore:
                         ),
                     },
                     payload={
+                        **intent["metadata"],
                         "intent_id": intent["intent_id"],
                         "intent_name": intent["intent_name"],
+                        "representation_id": representation_id,
+                        "representation_type": intent["representation_type"],
+                        "representation_index": intent["representation_index"],
+                        "text": document,
                         "document": document,
-                        **intent["metadata"],
                     },
                 )
             )
@@ -237,20 +250,81 @@ class QdrantStore:
         return inserted_count, updated_count
 
     @staticmethod
+    def _validate_top_k(top_k: int) -> None:
+        if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k <= 0:
+            raise ValueError("top_k must be a positive integer.")
+
+    @staticmethod
     def _format_results(points: list) -> list[dict]:
         return [
             {
-                "intent_id": (point.payload or {}).get(
-                    "intent_id", "UNKNOWN"
-                ),
+                "intent_id": (point.payload or {}).get("intent_id", "UNKNOWN"),
                 "intent_name": (point.payload or {}).get(
                     "intent_name", "Unknown Intent"
                 ),
+                "representation_id": (point.payload or {}).get(
+                    "representation_id", ""
+                ),
+                "representation_type": (point.payload or {}).get(
+                    "representation_type", ""
+                ),
+                "representation_index": (point.payload or {}).get(
+                    "representation_index", 0
+                ),
+                "text": (point.payload or {}).get("text", ""),
+                "document": (point.payload or {}).get("document", ""),
                 "score": point.score,
             }
             for point in points
         ]
 
+    
+    @staticmethod
+    def _get_representation_candidate_limit(top_k: int) -> int:
+        """Retrieve extra representations before grouping into unique intents."""
+        return top_k * 5
+
+    @staticmethod
+    def _group_results_by_intent(results: list[dict], top_k: int) -> list[dict]:
+        """Group representation matches and rank intents by their best match."""
+
+        grouped = {}
+
+        for result in sorted(results,key=lambda item: item["score"],reverse=True ):
+            intent_id = result["intent_id"]
+
+            if intent_id not in grouped:
+                grouped[intent_id] = {
+                    "intent_id": intent_id,
+                    "intent_name": result["intent_name"],
+                    "score": result["score"],
+                    "best_match": None,
+                    "matched_representations": [],
+                }
+
+            representation = {
+                "representation_id": result["representation_id"],
+                "representation_type": result["representation_type"],
+                "representation_index": result["representation_index"],
+                "text": result["text"],
+                "score": result["score"],
+            }
+
+            grouped[intent_id]["matched_representations"].append(representation)
+
+            # Results arrive in descending score order.
+            if grouped[intent_id]["best_match"] is None:
+                grouped[intent_id]["best_match"] = representation
+
+        ranked = sorted(
+            grouped.values(),
+            key=lambda item: item["score"],
+            reverse=True,
+        )
+
+        return ranked[:top_k]
+
+    
     def search_dense(
         self,
         query_vector: list[float],
@@ -258,6 +332,7 @@ class QdrantStore:
     ) -> list[dict]:
         """Dense semantic retrieval."""
 
+        self._validate_top_k(top_k)
         if len(query_vector) != self.vector_size:
             raise ValueError(
                 f"Query embedding dimension mismatch: "
@@ -272,12 +347,13 @@ class QdrantStore:
                 collection_name=self.collection_name,
                 query=query_vector,
                 using=DENSE_VECTOR_NAME,
-                limit=top_k,
+                limit=self._get_representation_candidate_limit(top_k),
                 with_payload=True,
             ).points,
         )
 
-        return self._format_results(points)
+        results = self._format_results(points)
+        return self._group_results_by_intent(results, top_k)
 
     def search_sparse(
         self,
@@ -286,6 +362,7 @@ class QdrantStore:
     ) -> list[dict]:
         """BM25 keyword retrieval."""
 
+        self._validate_top_k(top_k)
         if not query_text or not query_text.strip():
             raise ValueError("Search query cannot be empty.")
 
@@ -300,12 +377,13 @@ class QdrantStore:
                     model=SPARSE_MODEL_NAME,
                 ),
                 using=SPARSE_VECTOR_NAME,
-                limit=top_k,
+                limit=self._get_representation_candidate_limit(top_k),
                 with_payload=True,
             ).points,
         )
 
-        return self._format_results(points)
+        results = self._format_results(points)
+        return self._group_results_by_intent(results, top_k)
 
     def hybrid_search(
         self,
@@ -315,6 +393,7 @@ class QdrantStore:
     ) -> list[dict]:
         """Combine dense and sparse retrieval using RRF."""
 
+        self._validate_top_k(top_k)
         if not query_text or not query_text.strip():
             raise ValueError("Search query cannot be empty.")
 
@@ -334,7 +413,10 @@ class QdrantStore:
                     models.Prefetch(
                         query=query_vector,
                         using=DENSE_VECTOR_NAME,
-                        limit=DENSE_PREFETCH_LIMIT,
+                        limit=max(
+                                DENSE_PREFETCH_LIMIT,
+                                self._get_representation_candidate_limit(top_k),
+                            ),
                     ),
                     models.Prefetch(
                         query=models.Document(
@@ -342,18 +424,22 @@ class QdrantStore:
                             model=SPARSE_MODEL_NAME,
                         ),
                         using=SPARSE_VECTOR_NAME,
-                        limit=SPARSE_PREFETCH_LIMIT,
+                        limit=max(
+                                SPARSE_PREFETCH_LIMIT,
+                                self._get_representation_candidate_limit(top_k),
+                            ),
                     ),
                 ],
                 query=models.FusionQuery(
                     fusion=models.Fusion.RRF
                 ),
-                limit=top_k,
+                limit=self._get_representation_candidate_limit(top_k),
                 with_payload=True,
             ).points,
         )
 
-        return self._format_results(points)
+        results = self._format_results(points)
+        return self._group_results_by_intent(results, top_k)
 
     # Backward compatibility with the original dense search method.
     def search(
@@ -365,3 +451,4 @@ class QdrantStore:
 
     def close(self) -> None:
         self.client.close()
+
